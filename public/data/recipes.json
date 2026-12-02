@@ -1,0 +1,356 @@
+[
+  {
+    "id": "rec-001",
+    "title": "Classic Spaghetti Carbonara",
+    "description": "Traditional Roman pasta tossed in a silky emulsion of aged Pecorino Romano, egg yolks, crispy guanciale, and freshly cracked black pepper.",
+    "cuisine": "Italian",
+    "difficulty": "Medium",
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 20,
+    "servings": 4,
+    "imageUrl": "https://images.unsplash.com/photo-1612874742237-6526221588e3?auto=format&fit=crop&w=800&q=80",
+    "ingredients": [
+      "400 g spaghetti",
+      "150 g guanciale or pancetta, diced",
+      "4 large egg yolks plus 1 whole egg",
+      "100 g Pecorino Romano, finely grated",
+      "2 tsp freshly cracked black pepper",
+      "1 tbsp kosher salt for pasta water"
+    ],
+    "instructions": [
+      "Bring a large pot of salted water to a rolling boil and cook the spaghetti until al dente.",
+      "Crisp the diced guanciale in a dry skillet over medium heat until golden and fat renders, then remove from heat.",
+      "Whisk egg yolks, whole egg, Pecorino Romano, and black pepper in a bowl until smooth.",
+      "Transfer drained pasta to the skillet with a splash of hot pasta water, then toss off-heat with the egg mixture until glossy.",
+      "Serve immediately topped with extra Pecorino and cracked black pepper."
+    ],
+    "tags": ["pasta", "roman", "comfort food", "quick"],
+    "createdAt": "2026-11-18T10:00:00.000Z"
+  },
+  {
+    "id": "rec-002",
+    "title": "Miso Glazed Salmon Rice Bowl",
+    "description": "Tender roasted salmon fillets brushed with sweet-savory white miso glaze, served over steamed jasmine rice with pickled cucumbers and sesame.",
+    "cuisine": "Asian",
+    "difficulty": "Easy",
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 15,
+    "servings": 2,
+    "imageUrl": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80",
+    "ingredients": [
+      "2 salmon fillets (180 g each)",
+      "2 tbsp white miso paste",
+      "1 tbsp mirin",
+      "1 tbsp soy sauce",
+      "1 tsp toasted sesame oil",
+      "300 g cooked jasmine rice",
+      "1 small cucumber, thinly sliced",
+      "1 tbsp toasted sesame seeds"
+    ],
+    "instructions": [
+      "Preheat the oven grill to 220 C and line a baking tray with parchment paper.",
+      "Whisk white miso, mirin, soy sauce, and sesame oil into a smooth glaze.",
+      "Brush the salmon fillets generously with the glaze and roast for 12 to 14 minutes until caramelized.",
+      "Divide warm jasmine rice between bowls, arrange cucumber slices, and place glazed salmon on top.",
+      "Garnish with toasted sesame seeds and serve warm."
+    ],
+    "tags": ["seafood", "healthy", "weeknight", "gluten-free option"],
+    "createdAt": "2026-11-19T12:30:00.000Z"
+  },
+  {
+    "id": "rec-003",
+    "title": "Street-Style Chicken Tacos",
+    "description": "Charred citrus-marinated chicken thighs served on warm corn tortillas with fresh pineapple salsa, pickled red onions, and cilantro.",
+    "cuisine": "Mexican",
+    "difficulty": "Easy",
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 18,
+    "servings": 4,
+    "imageUrl": "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=800&q=80",
+    "ingredients": [
+      "600 g boneless chicken thighs",
+      "2 tbsp fresh lime juice",
+      "1 tsp smoked paprika",
+      "1 tsp ground cumin",
+      "8 small corn tortillas",
+      "150 g fresh pineapple, finely diced",
+      "1 small red onion, finely chopped",
+      "1 bunch fresh cilantro, chopped"
+    ],
+    "instructions": [
+      "Toss chicken thighs with lime juice, smoked paprika, cumin, salt, and a drizzle of oil.",
+      "Sear chicken in a hot cast-iron skillet for 6 to 7 minutes per side until charred and cooked through, then rest and dice.",
+      "Combine diced pineapple, red onion, cilantro, and a squeeze of lime in a small bowl.",
+      "Warm the corn tortillas on a dry skillet for 30 seconds per side.",
+      "Fill tortillas with chicken and top generously with pineapple salsa."
+    ],
+    "tags": ["tacos", "grilled", "high-protein", "dairy-free"],
+    "createdAt": "2026-11-20T09:15:00.000Z"
+  },
+  {
+    "id": "rec-004",
+    "title": "Mediterranean Herb Roasted Chickpea Bowl",
+    "description": "Crispy spiced chickpeas paired with lemon-herb quinoa, cherry tomatoes, Kalamata olives, creamy hummus, and crumbled feta.",
+    "cuisine": "Mediterranean",
+    "difficulty": "Easy",
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 25,
+    "servings": 3,
+    "imageUrl": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80",
+    "ingredients": [
+      "400 g canned chickpeas, drained and patted dry",
+      "200 g cooked quinoa",
+      "150 g cherry tomatoes, halved",
+      "60 g Kalamata olives, pitted",
+      "100 g feta cheese, crumbled",
+      "2 tbsp extra-virgin olive oil",
+      "1 tsp dried oregano",
+      "120 g classic hummus"
+    ],
+    "instructions": [
+      "Toss dried chickpeas with olive oil, oregano, salt, and pepper, then roast at 200 C for 25 minutes until crisp.",
+      "Fluff cooked quinoa with lemon juice and chopped parsley.",
+      "Assemble bowls with quinoa, roasted chickpeas, cherry tomatoes, and olives.",
+      "Add a generous spoonful of hummus and scatter crumbled feta over the top."
+    ],
+    "tags": ["vegetarian", "meal prep", "bowl", "high-fiber"],
+    "createdAt": "2026-11-21T14:00:00.000Z"
+  },
+  {
+    "id": "rec-005",
+    "title": "Butter Chicken Masala",
+    "description": "Juicy marinated chicken simmered in a velvety spiced tomato and cashew-cream sauce infused with fenugreek leaves and garam masala.",
+    "cuisine": "Indian",
+    "difficulty": "Medium",
+    "prepTimeMinutes": 25,
+    "cookTimeMinutes": 35,
+    "servings": 4,
+    "imageUrl": "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=80",
+    "ingredients": [
+      "700 g chicken breast or thighs, cubed",
+      "150 g plain Greek yogurt",
+      "400 g crushed tomatoes",
+      "2 tbsp unsalted butter",
+      "120 ml heavy cream",
+      "2 tsp garam masala",
+      "1 tbsp ginger-garlic paste",
+      "1 tsp dried fenugreek leaves (kasuri methi)"
+    ],
+    "instructions": [
+      "Marinate chicken in yogurt, half the garam masala, ginger-garlic paste, and salt for at least 20 minutes.",
+      "Sear marinated chicken in a hot pan until browned on the edges, then set aside.",
+      "Melt butter in the same pan, add crushed tomatoes and remaining spices, and simmer for 15 minutes.",
+      "Blend the sauce until smooth, return to the pan with cream, chicken, and crushed fenugreek leaves.",
+      "Simmer gently for 10 minutes and serve with warm naan or basmati rice."
+    ],
+    "tags": ["curry", "comfort food", "spiced", "dinner"],
+    "createdAt": "2026-11-22T11:20:00.000Z"
+  },
+  {
+    "id": "rec-006",
+    "title": "French Onion Soup Gratinee",
+    "description": "Deeply caramelized sweet onions simmered in rich beef and thyme broth, topped with toasted baguette slices and bubbling Gruyere cheese.",
+    "cuisine": "French",
+    "difficulty": "Hard",
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 65,
+    "servings": 4,
+    "imageUrl": "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80",
+    "ingredients": [
+      "4 large yellow onions, thinly sliced",
+      "45 g unsalted butter",
+      "120 ml dry white wine",
+      "1.2 L beef stock",
+      "4 sprigs fresh thyme",
+      "1 French baguette, sliced and toasted",
+      "180 g Gruyere cheese, grated"
+    ],
+    "instructions": [
+      "Melt butter in a heavy Dutch oven over medium-low heat and cook sliced onions slowly for 45 minutes until deeply caramelized.",
+      "Deglaze the pot with dry white wine, scraping up browned bits from the bottom.",
+      "Pour in beef stock and add thyme sprigs; simmer gently for 20 minutes.",
+      "Ladle soup into oven-safe crocks, top with toasted baguette slices and grated Gruyere.",
+      "Broil for 3 to 4 minutes until the cheese is melted, bubbly, and golden brown."
+    ],
+    "tags": ["soup", "bistro", "winter", "classic"],
+    "createdAt": "2026-11-23T16:45:00.000Z"
+  },
+  {
+    "id": "rec-007",
+    "title": "Smash Burger with Caramelized Onions",
+    "description": "Crisp-edged double beef patties seared on high heat with melted aged cheddar, sweet balsamic onions, and tangy house burger sauce.",
+    "cuisine": "American",
+    "difficulty": "Easy",
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 15,
+    "servings": 2,
+    "imageUrl": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80",
+    "ingredients": [
+      "350 g ground beef (80/20 blend)",
+      "2 brioche burger buns, toasted",
+      "4 slices sharp cheddar cheese",
+      "1 large sweet onion, thinly sliced",
+      "2 tbsp mayonnaise",
+      "1 tbsp dill pickle relish",
+      "1 tsp Dijon mustard"
+    ],
+    "instructions": [
+      "Cook sliced onions slowly in a skillet with a pinch of salt until soft and golden, then set aside.",
+      "Mix mayonnaise, pickle relish, and Dijon mustard to make the burger sauce.",
+      "Divide beef into four loose balls, press flat onto a smoking-hot cast-iron griddle, and sear for 2 minutes per side.",
+      "Top each patty with cheddar cheese during the final 30 seconds until melted.",
+      "Stack double patties onto toasted brioche buns with caramelized onions and burger sauce."
+    ],
+    "tags": ["burger", "grill", "comfort food", "weekend"],
+    "createdAt": "2026-11-24T13:10:00.000Z"
+  },
+  {
+    "id": "rec-008",
+    "title": "Wild Mushroom Risotto",
+    "description": "Creamy Arborio rice slowly stirred with warm porcini stock, sauteed cremini mushrooms, white wine, and Parmigiano-Reggiano.",
+    "cuisine": "Italian",
+    "difficulty": "Medium",
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 35,
+    "servings": 4,
+    "imageUrl": "https://images.unsplash.com/photo-1476124369491-e7addf5db371?auto=format&fit=crop&w=800&q=80",
+    "ingredients": [
+      "320 g Arborio rice",
+      "300 g mixed cremini and shiitake mushrooms, sliced",
+      "1 L warm vegetable or mushroom stock",
+      "120 ml dry white wine",
+      "1 shallot, finely diced",
+      "60 g Parmigiano-Reggiano, grated",
+      "30 g cold unsalted butter"
+    ],
+    "instructions": [
+      "Saute sliced mushrooms in olive oil until browned and tender, then set aside.",
+      "Soften diced shallot in the same pan, add Arborio rice, and toast for 2 minutes until translucent at the edges.",
+      "Pour in white wine and stir until absorbed, then add warm stock one ladleful at a time while stirring.",
+      "Continue adding stock for 18 to 20 minutes until rice is tender with a slight bite.",
+      "Fold in cold butter, grated Parmigiano-Reggiano, and roasted mushrooms off the heat."
+    ],
+    "tags": ["vegetarian", "risotto", "italian", "dinner"],
+    "createdAt": "2026-11-25T18:00:00.000Z"
+  },
+  {
+    "id": "rec-009",
+    "title": "Spicy Sesame Dan Dan Noodles",
+    "description": "Springy wheat noodles coated in a rich sesame-chili oil sauce, topped with savory minced mushrooms, scallions, and crushed peanuts.",
+    "cuisine": "Asian",
+    "difficulty": "Medium",
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 15,
+    "servings": 2,
+    "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "ingredients": [
+      "250 g fresh wheat noodles",
+      "2 tbsp Chinese sesame paste or tahini",
+      "2 tbsp chili crisp oil",
+      "2 tbsp light soy sauce",
+      "1 tbsp black vinegar",
+      "150 g finely chopped shiitake mushrooms",
+      "2 scallions, thinly sliced",
+      "2 tbsp roasted peanuts, crushed"
+    ],
+    "instructions": [
+      "Whisk sesame paste, chili oil, soy sauce, black vinegar, and 3 tbsp warm water in serving bowls.",
+      "Stir-fry chopped shiitake mushrooms with a splash of soy sauce until browned and savory.",
+      "Boil wheat noodles according to package instructions until chewy, then drain well.",
+      "Toss hot noodles into the sesame-chili sauce until evenly coated.",
+      "Top with savory mushrooms, sliced scallions, and crushed peanuts."
+    ],
+    "tags": ["noodles", "spicy", "vegan", "quick"],
+    "createdAt": "2026-11-26T10:30:00.000Z"
+  },
+  {
+    "id": "rec-010",
+    "title": "Baked Shakshuka with Feta",
+    "description": "Farm eggs gently poached in a smoky spiced tomato and roasted red pepper sauce, finished with salty feta cheese and warm flatbread.",
+    "cuisine": "Mediterranean",
+    "difficulty": "Easy",
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 25,
+    "servings": 3,
+    "imageUrl": "https://images.unsplash.com/photo-1590412200988-a436970781fa?auto=format&fit=crop&w=800&q=80",
+    "ingredients": [
+      "6 large eggs",
+      "400 g crushed plum tomatoes",
+      "1 red bell pepper, diced",
+      "1 tsp ground cumin",
+      "1 tsp smoked paprika",
+      "2 cloves garlic, minced",
+      "75 g feta cheese, crumbled",
+      "1 tbsp fresh parsley, chopped"
+    ],
+    "instructions": [
+      "Saute diced bell pepper and onion in olive oil until softened, then stir in garlic, cumin, and smoked paprika.",
+      "Pour in crushed tomatoes and simmer for 10 minutes until thickened.",
+      "Make 6 shallow wells in the sauce and crack an egg into each well.",
+      "Cover the skillet and cook over low heat for 6 to 8 minutes until egg whites are set and yolks remain runny.",
+      "Scatter crumbled feta and parsley over the skillet and serve with crusty bread."
+    ],
+    "tags": ["brunch", "vegetarian", "one-pan", "gluten-free"],
+    "createdAt": "2026-11-27T08:45:00.000Z"
+  },
+  {
+    "id": "rec-011",
+    "title": "Palak Paneer with Garlic Naan",
+    "description": "Soft cubes of fresh paneer cheese folded into a vibrant, mildly spiced spinach puree tempered with toasted cumin and garlic.",
+    "cuisine": "Indian",
+    "difficulty": "Medium",
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 25,
+    "servings": 4,
+    "imageUrl": "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=800&q=80",
+    "ingredients": [
+      "300 g fresh spinach leaves",
+      "250 g paneer, cubed",
+      "1 medium onion, finely chopped",
+      "2 cloves garlic, minced",
+      "1 tsp cumin seeds",
+      "1 tsp turmeric and coriander blend",
+      "60 ml light cream",
+      "2 tbsp ghee or neutral oil"
+    ],
+    "instructions": [
+      "Blanch spinach in boiling water for 2 minutes, transfer to ice water, and blend into a smooth puree.",
+      "Lightly pan-sear paneer cubes in ghee until golden on two sides, then set aside.",
+      "Toast cumin seeds in the pan, saute onion and garlic until soft, and stir in ground spices.",
+      "Add spinach puree and simmer for 5 minutes, then fold in paneer and cream.",
+      "Serve hot alongside warm garlic naan."
+    ],
+    "tags": ["vegetarian", "indian", "spinach", "high-protein"],
+    "createdAt": "2026-11-28T17:15:00.000Z"
+  },
+  {
+    "id": "rec-012",
+    "title": "Herb-Crusted Ratatouille Tian",
+    "description": "Thinly shingled zucchini, eggplant, yellow squash, and Roma tomatoes baked over aromatic basil-garlic piperade until tender and caramelized.",
+    "cuisine": "French",
+    "difficulty": "Hard",
+    "prepTimeMinutes": 30,
+    "cookTimeMinutes": 50,
+    "servings": 4,
+    "imageUrl": "https://images.unsplash.com/photo-1572453800999-e8d2d1589b7c?auto=format&fit=crop&w=800&q=80",
+    "ingredients": [
+      "1 medium eggplant, thinly sliced",
+      "2 medium zucchini, thinly sliced",
+      "2 yellow squash, thinly sliced",
+      "4 Roma tomatoes, thinly sliced",
+      "250 g roasted tomato-pepper sauce",
+      "3 tbsp extra-virgin olive oil",
+      "2 tsp fresh thyme leaves",
+      "3 cloves garlic, finely minced"
+    ],
+    "instructions": [
+      "Spread the roasted tomato-pepper sauce evenly across the bottom of a round baking dish.",
+      "Arrange alternating thin slices of eggplant, zucchini, yellow squash, and tomato in tight concentric spirals.",
+      "Whisk olive oil, minced garlic, thyme leaves, salt, and pepper, then brush generously over the vegetables.",
+      "Cover tightly with parchment paper and bake at 190 C for 35 minutes.",
+      "Uncover and bake for another 15 minutes until edges are lightly caramelized."
+    ],
+    "tags": ["vegan", "french", "baked", "seasonal"],
+    "createdAt": "2026-11-29T15:20:00.000Z"
+  }
+]

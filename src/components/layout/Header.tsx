@@ -5,7 +5,6 @@ export function Header() {
     <header className="site-header">
       <div className="header-container">
         <Link to="/" className="brand-logo" aria-label="Recipe Vault Home">
-          <span className="logo-icon" aria-hidden="true">🍳</span>
           <span className="brand-name">Recipe Vault</span>
         </Link>
 
