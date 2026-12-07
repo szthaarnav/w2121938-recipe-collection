@@ -36,7 +36,9 @@ export const recipeService = {
       if (error instanceof Error) {
         throw error;
       }
-      throw new Error('An unexpected error occurred while loading recipes.');
+      throw new Error('An unexpected error occurred while loading recipes.', {
+        cause: error,
+      });
     }
   },
 
@@ -57,7 +59,7 @@ export const recipeService = {
       if (error instanceof Error) {
         throw error;
       }
-      throw new Error('Failed to create recipe.');
+      throw new Error('Failed to create recipe.', { cause: error });
     }
   },
 
@@ -77,7 +79,7 @@ export const recipeService = {
       if (error instanceof Error) {
         throw error;
       }
-      throw new Error('Failed to update recipe.');
+      throw new Error('Failed to update recipe.', { cause: error });
     }
   },
 
@@ -92,7 +94,7 @@ export const recipeService = {
       if (error instanceof Error) {
         throw error;
       }
-      throw new Error('Failed to delete recipe.');
+      throw new Error('Failed to delete recipe.', { cause: error });
     }
   },
 };
