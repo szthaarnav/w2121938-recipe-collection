@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { EmptyState } from '../components/common/EmptyState';
 import { ErrorBanner } from '../components/common/ErrorBanner';
 import { LoadingSpinner } from '../components/common/LoadingSpinner';
+import { RecipeCard } from '../components/recipes/RecipeCard';
 import { recipeService } from '../services/recipeService';
 import type { Recipe } from '../types/recipe';
 
@@ -97,17 +98,9 @@ export function HomePage() {
         )}
 
         {!isLoading && !error && recipes.length > 0 && (
-          <div className="initial-recipe-list">
+          <div className="recipe-grid">
             {recipes.map((recipe) => (
-              <article key={recipe.id} className="initial-recipe-item">
-                <h3>{recipe.title}</h3>
-                <p>{recipe.description}</p>
-                <div className="initial-recipe-meta">
-                  <span>{recipe.cuisine}</span>
-                  <span>{recipe.difficulty}</span>
-                  <span>{recipe.prepTimeMinutes + recipe.cookTimeMinutes} min</span>
-                </div>
-              </article>
+              <RecipeCard key={recipe.id} recipe={recipe} />
             ))}
           </div>
         )}
