@@ -1,63 +1,93 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { EmptyState } from '../components/common/EmptyState';
 import { ErrorBanner } from '../components/common/ErrorBanner';
 import { LoadingSpinner } from '../components/common/LoadingSpinner';
 import { RecipeCard } from '../components/recipes/RecipeCard';
-import { recipeService } from '../services/recipeService';
-import type { Recipe } from '../types/recipe';
+import { RecipeFilter } from '../components/recipes/RecipeFilter';
+import { SearchBar } from '../components/recipes/SearchBar';
+import { useRecipeStore } from '../store/recipeStore';
+import type { Difficulty } from '../types/recipe';
+
+const DIFFICULTY_RANK: Record<Difficulty, number> = {
+  Easy: 1,
+  Medium: 2,
+  Hard: 3,
+};
 
 export function HomePage() {
-  const [recipes, setRecipes] = useState<Recipe[]>([]);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [error, setError] = useState<string | null>(null);
+  const recipes = useRecipeStore((state) => state.recipes);
+  const isLoading = useRecipeStore((state) => state.isLoading);
+  const error = useRecipeStore((state) => state.error);
+  const searchQuery = useRecipeStore((state) => state.searchQuery);
+  const selectedCuisine = useRecipeStore((state) => state.selectedCuisine);
+  const sortBy = useRecipeStore((state) => state.sortBy);
+  const fetchRecipes = useRecipeStore((state) => state.fetchRecipes);
+  const setSearchQuery = useRecipeStore((state) => state.setSearchQuery);
+  const setSelectedCuisine = useRecipeStore((state) => state.setSelectedCuisine);
+  const setSortBy = useRecipeStore((state) => state.setSortBy);
+  const resetFilters = useRecipeStore((state) => state.resetFilters);
 
-  const loadRecipes = useCallback(async () => {
-    setIsLoading(true);
-    setError(null);
-    try {
-      const data = await recipeService.getAll();
-      setRecipes(data);
-    } catch (err: unknown) {
-      const message =
-        err instanceof Error
-          ? err.message
-          : 'Failed to load recipes. Please try again.';
-      setError(message);
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
+  const [resetKey, setResetKey] = useState(0);
 
   useEffect(() => {
-    let isMounted = true;
+    void fetchRecipes();
+  }, [fetchRecipes]);
 
-    recipeService
-      .getAll()
-      .then((data) => {
-        if (isMounted) {
-          setRecipes(data);
-        }
-      })
-      .catch((err: unknown) => {
-        if (isMounted) {
-          const message =
-            err instanceof Error
-              ? err.message
-              : 'Failed to load recipes. Please try again.';
-          setError(message);
-        }
-      })
-      .finally(() => {
-        if (isMounted) {
-          setIsLoading(false);
-        }
-      });
+  const filteredRecipes = useMemo(() => {
+    const normalizedQuery = searchQuery.trim().toLowerCase();
 
-    return () => {
-      isMounted = false;
-    };
-  }, []);
+    const matching = recipes.filter((recipe) => {
+      const matchesCuisine =
+        selectedCuisine === 'All' || recipe.cuisine === selectedCuisine;
+
+      if (!matchesCuisine) {
+        return false;
+      }
+
+      if (!normalizedQuery) {
+        return true;
+      }
+
+      const inTitle = recipe.title.toLowerCase().includes(normalizedQuery);
+      const inDescription = recipe.description
+        .toLowerCase()
+        .includes(normalizedQuery);
+      const inCuisine = recipe.cuisine.toLowerCase().includes(normalizedQuery);
+      const inTags = recipe.tags.some((tag) =>
+        tag.toLowerCase().includes(normalizedQuery)
+      );
+      const inIngredients = recipe.ingredients.some((item) =>
+        item.toLowerCase().includes(normalizedQuery)
+      );
+
+      return (
+        inTitle || inDescription || inCuisine || inTags || inIngredients
+      );
+    });
+
+    return [...matching].sort((a, b) => {
+      if (sortBy === 'time') {
+        const timeA = a.prepTimeMinutes + a.cookTimeMinutes;
+        const timeB = b.prepTimeMinutes + b.cookTimeMinutes;
+        return timeA - timeB;
+      }
+
+      if (sortBy === 'difficulty') {
+        return DIFFICULTY_RANK[a.difficulty] - DIFFICULTY_RANK[b.difficulty];
+      }
+
+      return a.title.localeCompare(b.title);
+    });
+  }, [recipes, searchQuery, selectedCuisine, sortBy]);
+
+  const handleResetFilters = () => {
+    resetFilters();
+    setResetKey((prev) => prev + 1);
+  };
+
+  const hasActiveFilters =
+    searchQuery.trim().length > 0 || selectedCuisine !== 'All';
 
   return (
     <section className="page-container">
@@ -79,15 +109,30 @@ export function HomePage() {
           <h2>Recipe Catalog</h2>
           {!isLoading && !error && (
             <span className="catalog-count">
-              {recipes.length} {recipes.length === 1 ? 'recipe' : 'recipes'} available
+              Showing {filteredRecipes.length} of {recipes.length}{' '}
+              {recipes.length === 1 ? 'recipe' : 'recipes'}
             </span>
           )}
+        </div>
+
+        <div className="catalog-controls">
+          <SearchBar
+            key={resetKey}
+            initialValue={searchQuery}
+            onSearchChange={setSearchQuery}
+          />
+          <RecipeFilter
+            selectedCuisine={selectedCuisine}
+            sortBy={sortBy}
+            onCuisineChange={setSelectedCuisine}
+            onSortChange={setSortBy}
+          />
         </div>
 
         {isLoading && <LoadingSpinner label="Loading recipes..." />}
 
         {!isLoading && error && (
-          <ErrorBanner message={error} onRetry={loadRecipes} />
+          <ErrorBanner message={error} onRetry={() => void fetchRecipes(true)} />
         )}
 
         {!isLoading && !error && recipes.length === 0 && (
@@ -97,9 +142,21 @@ export function HomePage() {
           />
         )}
 
-        {!isLoading && !error && recipes.length > 0 && (
+        {!isLoading &&
+          !error &&
+          recipes.length > 0 &&
+          filteredRecipes.length === 0 && (
+            <EmptyState
+              title="No matching recipes"
+              description="No recipes matched your current search or cuisine filter."
+              actionLabel={hasActiveFilters ? 'Reset Filters' : undefined}
+              onAction={hasActiveFilters ? handleResetFilters : undefined}
+            />
+          )}
+
+        {!isLoading && !error && filteredRecipes.length > 0 && (
           <div className="recipe-grid">
-            {recipes.map((recipe) => (
+            {filteredRecipes.map((recipe) => (
               <RecipeCard key={recipe.id} recipe={recipe} />
             ))}
           </div>

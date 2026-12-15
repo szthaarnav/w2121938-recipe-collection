@@ -5,6 +5,7 @@ import { EmptyState } from '../components/common/EmptyState';
 import { ErrorBanner } from '../components/common/ErrorBanner';
 import { LoadingSpinner } from '../components/common/LoadingSpinner';
 import { recipeService } from '../services/recipeService';
+import { useRecipeStore } from '../store/recipeStore';
 import type { Difficulty, Recipe } from '../types/recipe';
 
 const FALLBACK_IMAGE = `${import.meta.env.BASE_URL}placeholder-recipe.svg`;
@@ -18,9 +19,13 @@ const DIFFICULTY_BADGE_MAP: Record<Difficulty, BadgeVariant> = {
 export function RecipeDetailPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const storeRecipes = useRecipeStore((state) => state.recipes);
+  const cachedRecipe = id
+    ? storeRecipes.find((item) => item.id === id) ?? null
+    : null;
 
-  const [recipe, setRecipe] = useState<Recipe | null>(null);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [recipe, setRecipe] = useState<Recipe | null>(cachedRecipe);
+  const [isLoading, setIsLoading] = useState<boolean>(!cachedRecipe);
   const [error, setError] = useState<string | null>(null);
   const [hasImageError, setHasImageError] = useState<boolean>(false);
 
@@ -45,6 +50,12 @@ export function RecipeDetailPage() {
 
   useEffect(() => {
     let isMounted = true;
+
+    if (cachedRecipe) {
+      return () => {
+        isMounted = false;
+      };
+    }
 
     if (!id) {
       Promise.resolve().then(() => {
@@ -84,7 +95,7 @@ export function RecipeDetailPage() {
     return () => {
       isMounted = false;
     };
-  }, [id]);
+  }, [id, cachedRecipe]);
 
   const handleRetry = () => {
     if (id) {
