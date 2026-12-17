@@ -4,10 +4,9 @@
    ========================================================================== */
 
 :root {
-  --color-primary: #ea580c;
-  /* orange color */
-  --color-primary-hover: #c2410c;
-  --color-primary-light: #ffedd5;
+  --color-primary: #047857;
+  --color-primary-hover: #065f46;
+  --color-primary-light: #ecfdf5;
   --color-bg: #f8fafc;
   --color-surface: #ffffff;
   --color-text: #0f172a;
@@ -279,7 +278,7 @@ body {
 
 .badge-primary {
   background-color: var(--color-primary-light);
-  color: #9a3412;
+  color: #065f46;
 }
 
 .badge-neutral {
@@ -320,8 +319,8 @@ body {
 
 /* hero part */
 .hero-banner {
-  background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
-  border: 1px solid #fed7aa;
+  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+  border: 1px solid #bbf7d0;
   border-radius: var(--radius-lg);
   padding: 2.5rem 1.5rem;
   margin-bottom: 2rem;
@@ -331,12 +330,12 @@ body {
 .hero-banner h1 {
   font-size: 1.85rem;
   font-weight: 800;
-  color: #7c2d12;
+  color: #064e3b;
   margin-bottom: 0.75rem;
 }
 
 .hero-banner p {
-  color: #9a3412;
+  color: #065f46;
   max-width: 600px;
   margin: 0 auto 1.5rem;
   font-size: 1.05rem;
