@@ -1,8 +1,10 @@
-import { useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Button } from '../components/common/Button';
+import { EmptyState } from '../components/common/EmptyState';
 import { ErrorBanner } from '../components/common/ErrorBanner';
 import { Input } from '../components/common/Input';
+import { LoadingSpinner } from '../components/common/LoadingSpinner';
 import { Textarea } from '../components/common/Textarea';
 import { recipeService } from '../services/recipeService';
 import { useRecipeStore } from '../store/recipeStore';
@@ -14,6 +16,7 @@ import {
 } from '../types/recipe';
 import {
   INITIAL_VALUES,
+  recipeToFormValues,
   toRecipeInput,
   validateForm,
   type FormField,
@@ -21,13 +24,22 @@ import {
   type TouchedFields,
 } from '../utils/recipeForm';
 
-export function RecipeFormPage() {
-  const { id } = useParams<{ id: string }>();
+interface RecipeFormContentProps {
+  initialValues: FormValues;
+  isEditMode: boolean;
+  recipeId?: string;
+}
+
+function RecipeFormContent({
+  initialValues,
+  isEditMode,
+  recipeId,
+}: RecipeFormContentProps) {
   const navigate = useNavigate();
   const addRecipe = useRecipeStore((state) => state.addRecipe);
-  const isEditMode = Boolean(id);
+  const updateRecipe = useRecipeStore((state) => state.updateRecipe);
 
-  const [values, setValues] = useState<FormValues>(INITIAL_VALUES);
+  const [values, setValues] = useState<FormValues>(initialValues);
   const [touched, setTouched] = useState<TouchedFields>({});
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
@@ -72,9 +84,14 @@ export function RecipeFormPage() {
     const payload = toRecipeInput(values, values.cuisine);
 
     try {
-      const created = await recipeService.create(payload);
-      addRecipe(created);
-      navigate(`/recipes/${created.id}`);
+      if (isEditMode && recipeId) {
+        updateRecipe(recipeId, payload);
+        navigate(`/recipes/${recipeId}`);
+      } else {
+        const created = await recipeService.create(payload);
+        addRecipe(created);
+        navigate(`/recipes/${created.id}`);
+      }
     } catch (err: unknown) {
       const message =
         err instanceof Error
@@ -87,22 +104,10 @@ export function RecipeFormPage() {
   };
 
   const cuisineError = getFieldError('cuisine');
+  const cancelPath = isEditMode && recipeId ? `/recipes/${recipeId}` : '/';
 
   return (
-    <section className="page-container form-page">
-      <nav aria-label="Breadcrumb" className="breadcrumb">
-        <Link to="/">&larr; Back to Catalog</Link>
-      </nav>
-
-      <header className="form-header">
-        <h1>{isEditMode ? 'Edit Recipe' : 'Add New Recipe'}</h1>
-        <p>
-          {isEditMode
-            ? `Modifying recipe ID: ${id}`
-            : 'Fill in the recipe specifications below. Fields marked with * are required.'}
-        </p>
-      </header>
-
+    <>
       {submitError && (
         <div className="form-submit-error">
           <ErrorBanner message={submitError} />
@@ -303,7 +308,7 @@ export function RecipeFormPage() {
         </div>
 
         <div className="form-actions">
-          <Link to="/" className="btn btn-secondary btn-md">
+          <Link to={cancelPath} className="btn btn-secondary btn-md">
             Cancel
           </Link>
           <Button
@@ -320,6 +325,94 @@ export function RecipeFormPage() {
           </Button>
         </div>
       </form>
+    </>
+  );
+}
+
+export function RecipeFormPage() {
+  const { id } = useParams<{ id: string }>();
+  const navigate = useNavigate();
+  const isEditMode = Boolean(id);
+
+  const recipes = useRecipeStore((state) => state.recipes);
+  const hasLoaded = useRecipeStore((state) => state.hasLoaded);
+  const isLoading = useRecipeStore((state) => state.isLoading);
+  const error = useRecipeStore((state) => state.error);
+  const fetchRecipes = useRecipeStore((state) => state.fetchRecipes);
+
+  useEffect(() => {
+    if (isEditMode && !hasLoaded) {
+      void fetchRecipes();
+    }
+  }, [isEditMode, hasLoaded, fetchRecipes]);
+
+  const existingRecipe = id
+    ? recipes.find((recipe) => recipe.id === id) ?? null
+    : null;
+
+  if (isEditMode && !existingRecipe && (isLoading || !hasLoaded)) {
+    return (
+      <section className="page-container form-page">
+        <nav aria-label="Breadcrumb" className="breadcrumb">
+          <Link to="/">&larr; Back to Catalog</Link>
+        </nav>
+        <LoadingSpinner label="Loading recipe for editing..." />
+      </section>
+    );
+  }
+
+  if (isEditMode && error && !existingRecipe) {
+    return (
+      <section className="page-container form-page">
+        <nav aria-label="Breadcrumb" className="breadcrumb">
+          <Link to="/">&larr; Back to Catalog</Link>
+        </nav>
+        <ErrorBanner message={error} onRetry={() => void fetchRecipes(true)} />
+      </section>
+    );
+  }
+
+  if (isEditMode && !existingRecipe) {
+    return (
+      <section className="page-container form-page">
+        <nav aria-label="Breadcrumb" className="breadcrumb">
+          <Link to="/">&larr; Back to Catalog</Link>
+        </nav>
+        <EmptyState
+          title="Recipe Not Found"
+          description={`Cannot edit recipe "${id ?? 'unknown'}" because it was not found.`}
+          actionLabel="Back to Catalog"
+          onAction={() => navigate('/')}
+        />
+      </section>
+    );
+  }
+
+  const initialValues = existingRecipe
+    ? recipeToFormValues(existingRecipe)
+    : INITIAL_VALUES;
+
+  return (
+    <section className="page-container form-page">
+      <nav aria-label="Breadcrumb" className="breadcrumb">
+        <Link to="/">&larr; Back to Catalog</Link>
+      </nav>
+
+      <header className="form-header">
+        <h1>{isEditMode ? 'Edit Recipe' : 'Add New Recipe'}</h1>
+        <p>
+          {isEditMode && existingRecipe
+            ? `Editing "${existingRecipe.title}". Update the fields below and save.`
+            : 'Fill in the recipe specifications below. Fields marked with * are required.'}
+        </p>
+      </header>
+
+      <RecipeFormContent
+        key={existingRecipe ? existingRecipe.id : 'create'}
+        initialValues={initialValues}
+        isEditMode={isEditMode}
+        recipeId={id}
+      />
     </section>
   );
 }

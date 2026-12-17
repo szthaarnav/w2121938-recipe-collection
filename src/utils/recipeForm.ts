@@ -1,4 +1,4 @@
-import type { Cuisine, Difficulty, RecipeInput } from '../types/recipe';
+import type { Cuisine, Difficulty, Recipe, RecipeInput } from '../types/recipe';
 
 export interface FormValues {
   title: string;
@@ -123,5 +123,21 @@ export function toRecipeInput(
     ingredients: parseLines(values.ingredientsText),
     instructions: parseLines(values.instructionsText),
     tags,
+  };
+}
+
+export function recipeToFormValues(recipe: Recipe): FormValues {
+  return {
+    title: recipe.title,
+    description: recipe.description,
+    cuisine: recipe.cuisine,
+    difficulty: recipe.difficulty,
+    prepTimeMinutes: String(recipe.prepTimeMinutes),
+    cookTimeMinutes: String(recipe.cookTimeMinutes),
+    servings: String(recipe.servings),
+    imageUrl: recipe.imageUrl,
+    ingredientsText: recipe.ingredients.join('\n'),
+    instructionsText: recipe.instructions.join('\n'),
+    tagsText: recipe.tags.join(', '),
   };
 }
