@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { Difficulty, Recipe } from '../../types/recipe';
 import { Badge, type BadgeVariant } from '../common/Badge';
+import { Button } from '../common/Button';
 
 const FALLBACK_IMAGE = `${import.meta.env.BASE_URL}placeholder-recipe.svg`;
 
@@ -13,9 +14,10 @@ const DIFFICULTY_BADGE_MAP: Record<Difficulty, BadgeVariant> = {
 
 interface RecipeCardProps {
   recipe: Recipe;
+  onDelete?: (recipe: Recipe) => void;
 }
 
-export function RecipeCard({ recipe }: RecipeCardProps) {
+export function RecipeCard({ recipe, onDelete }: RecipeCardProps) {
   const [hasImageError, setHasImageError] = useState(false);
 
   const imageSrc =
@@ -59,12 +61,24 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
               {recipe.servings} {recipe.servings === 1 ? 'serving' : 'servings'}
             </span>
           </div>
-          <Link
-            to={`/recipes/${recipe.id}`}
-            className="btn btn-primary btn-sm"
-          >
-            View Recipe
-          </Link>
+          <div className="recipe-card-actions">
+            <Link
+              to={`/recipes/${recipe.id}`}
+              className="btn btn-primary btn-sm"
+            >
+              View Recipe
+            </Link>
+            {onDelete && (
+              <Button
+                variant="danger"
+                size="sm"
+                onClick={() => onDelete(recipe)}
+                aria-label={`Delete ${recipe.title}`}
+              >
+                Delete
+              </Button>
+            )}
+          </div>
         </div>
       </div>
     </article>

@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Badge, type BadgeVariant } from '../components/common/Badge';
+import { Button } from '../components/common/Button';
 import { EmptyState } from '../components/common/EmptyState';
 import { ErrorBanner } from '../components/common/ErrorBanner';
 import { LoadingSpinner } from '../components/common/LoadingSpinner';
+import { ConfirmDeleteModal } from '../components/recipes/ConfirmDeleteModal';
 import { recipeService } from '../services/recipeService';
 import { useRecipeStore } from '../store/recipeStore';
 import type { Difficulty, Recipe } from '../types/recipe';
@@ -20,6 +22,7 @@ export function RecipeDetailPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const storeRecipes = useRecipeStore((state) => state.recipes);
+  const deleteRecipe = useRecipeStore((state) => state.deleteRecipe);
   const cachedRecipe = id
     ? storeRecipes.find((item) => item.id === id) ?? null
     : null;
@@ -28,6 +31,9 @@ export function RecipeDetailPage() {
   const [isLoading, setIsLoading] = useState<boolean>(!cachedRecipe);
   const [error, setError] = useState<string | null>(null);
   const [hasImageError, setHasImageError] = useState<boolean>(false);
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState<boolean>(false);
+  const [isDeleting, setIsDeleting] = useState<boolean>(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
 
   const fetchRecipe = useCallback(async (recipeId: string) => {
     setIsLoading(true);
@@ -106,6 +112,42 @@ export function RecipeDetailPage() {
   const handleImageError = () => {
     if (!hasImageError) {
       setHasImageError(true);
+    }
+  };
+
+  const handleOpenDeleteModal = () => {
+    setDeleteError(null);
+    setIsDeleteModalOpen(true);
+  };
+
+  const handleCancelDelete = () => {
+    if (!isDeleting) {
+      setIsDeleteModalOpen(false);
+      setDeleteError(null);
+    }
+  };
+
+  const handleConfirmDelete = async () => {
+    if (!recipe) {
+      return;
+    }
+
+    setIsDeleting(true);
+    setDeleteError(null);
+
+    try {
+      await recipeService.delete(recipe.id);
+      deleteRecipe(recipe.id);
+      setIsDeleteModalOpen(false);
+      navigate('/', { replace: true });
+    } catch (err: unknown) {
+      const message =
+        err instanceof Error
+          ? err.message
+          : 'Failed to delete recipe. Please try again.';
+      setDeleteError(message);
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -215,6 +257,13 @@ export function RecipeDetailPage() {
               >
                 Edit Recipe
               </Link>
+              <Button
+                variant="danger"
+                size="sm"
+                onClick={handleOpenDeleteModal}
+              >
+                Delete Recipe
+              </Button>
             </div>
           </div>
         </div>
@@ -245,6 +294,15 @@ export function RecipeDetailPage() {
           </section>
         </div>
       </article>
+
+      <ConfirmDeleteModal
+        isOpen={isDeleteModalOpen}
+        recipeTitle={recipe.title}
+        isDeleting={isDeleting}
+        error={deleteError}
+        onConfirm={() => void handleConfirmDelete()}
+        onCancel={handleCancelDelete}
+      />
     </section>
   );
 }

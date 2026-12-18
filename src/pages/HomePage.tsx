@@ -3,11 +3,13 @@ import { Link } from 'react-router-dom';
 import { EmptyState } from '../components/common/EmptyState';
 import { ErrorBanner } from '../components/common/ErrorBanner';
 import { LoadingSpinner } from '../components/common/LoadingSpinner';
+import { ConfirmDeleteModal } from '../components/recipes/ConfirmDeleteModal';
 import { RecipeCard } from '../components/recipes/RecipeCard';
 import { RecipeFilter } from '../components/recipes/RecipeFilter';
 import { SearchBar } from '../components/recipes/SearchBar';
+import { recipeService } from '../services/recipeService';
 import { useRecipeStore } from '../store/recipeStore';
-import type { Difficulty } from '../types/recipe';
+import type { Difficulty, Recipe } from '../types/recipe';
 
 const DIFFICULTY_RANK: Record<Difficulty, number> = {
   Easy: 1,
@@ -27,8 +29,12 @@ export function HomePage() {
   const setSelectedCuisine = useRecipeStore((state) => state.setSelectedCuisine);
   const setSortBy = useRecipeStore((state) => state.setSortBy);
   const resetFilters = useRecipeStore((state) => state.resetFilters);
+  const deleteRecipe = useRecipeStore((state) => state.deleteRecipe);
 
   const [resetKey, setResetKey] = useState(0);
+  const [recipeToDelete, setRecipeToDelete] = useState<Recipe | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
 
   useEffect(() => {
     void fetchRecipes();
@@ -84,6 +90,41 @@ export function HomePage() {
   const handleResetFilters = () => {
     resetFilters();
     setResetKey((prev) => prev + 1);
+  };
+
+  const handleRequestDelete = (recipe: Recipe) => {
+    setDeleteError(null);
+    setRecipeToDelete(recipe);
+  };
+
+  const handleCancelDelete = () => {
+    if (!isDeleting) {
+      setRecipeToDelete(null);
+      setDeleteError(null);
+    }
+  };
+
+  const handleConfirmDelete = async () => {
+    if (!recipeToDelete) {
+      return;
+    }
+
+    setIsDeleting(true);
+    setDeleteError(null);
+
+    try {
+      await recipeService.delete(recipeToDelete.id);
+      deleteRecipe(recipeToDelete.id);
+      setRecipeToDelete(null);
+    } catch (err: unknown) {
+      const message =
+        err instanceof Error
+          ? err.message
+          : 'Failed to delete recipe. Please try again.';
+      setDeleteError(message);
+    } finally {
+      setIsDeleting(false);
+    }
   };
 
   const hasActiveFilters =
@@ -157,11 +198,24 @@ export function HomePage() {
         {!isLoading && !error && filteredRecipes.length > 0 && (
           <div className="recipe-grid">
             {filteredRecipes.map((recipe) => (
-              <RecipeCard key={recipe.id} recipe={recipe} />
+              <RecipeCard
+                key={recipe.id}
+                recipe={recipe}
+                onDelete={handleRequestDelete}
+              />
             ))}
           </div>
         )}
       </section>
+
+      <ConfirmDeleteModal
+        isOpen={recipeToDelete !== null}
+        recipeTitle={recipeToDelete?.title ?? ''}
+        isDeleting={isDeleting}
+        error={deleteError}
+        onConfirm={() => void handleConfirmDelete()}
+        onCancel={handleCancelDelete}
+      />
     </section>
   );
 }
